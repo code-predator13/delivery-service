@@ -9,7 +9,7 @@ const cookieConfig = require('../utils/cookie-config')
 
 const registryUser = async (req, res) => {
     try {
-        const { login, password, role } = req.body
+        const { login, password, role} = req.body
 
         if (!(login && password && role)) {
             throw new Error("400 - В запросе пустые данные");
@@ -55,8 +55,11 @@ const registryUser = async (req, res) => {
 
 
 const loginUser = async (req, res) => {
+
     try {
         const { login, password } = req.body || {}
+
+
 
         if(!(login && password)) {
             throw new Error('400 в запросе пустые поля')

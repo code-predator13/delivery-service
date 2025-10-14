@@ -28,7 +28,6 @@ const getExampleRequest = async (req, res) => {
 const postExampleRequest = async (req, res) => {
 
     try {
-        console.log(req)
         const id = req.params.id
         const { value } = req.body || {}
 

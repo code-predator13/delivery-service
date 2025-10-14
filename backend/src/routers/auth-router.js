@@ -12,7 +12,7 @@ const verifyRefreshToken = require('../middlewares/verifyRefreshToken-middleware
 authRouter.post('/registry', registryUser)
 authRouter.post('/login', loginUser)
 
-authRouter.post('/refresh', verifyRefreshToken, refreshToken)
+authRouter.get('/refresh', verifyRefreshToken, refreshToken)
 
 
 module.exports = authRouter

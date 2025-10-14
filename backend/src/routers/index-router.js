@@ -6,14 +6,15 @@ const authRouter = require('./auth-router')
 
 //MIDDLEWARES
 const testMiddleware = require('../middlewares/test-middleware')
+const verificationAccess = require('../middlewares/verifyAccessToken-middleware')
 
 
 
 indexRouter.use(testMiddleware)
 
-
-indexRouter.use('/test', testRouter)
 indexRouter.use('/auth', authRouter)
+
+indexRouter.use('/test', verificationAccess, testRouter)
 
 
 module.exports = indexRouter

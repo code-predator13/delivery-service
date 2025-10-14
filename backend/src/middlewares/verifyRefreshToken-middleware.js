@@ -4,8 +4,7 @@ require('dotenv').config()
 const { JWT_REFRESH_SECRET } = process.env
 
 
-const verifyAccessToken = (req, res, next) => {
-
+const verifyRefreshToken = (req, res, next) => {
     try {
         const { refreshToken } = req.cookies
 
@@ -15,12 +14,10 @@ const verifyAccessToken = (req, res, next) => {
 
         next()
     } catch(error) {
-
         res.status(401).end()
-
     }
 
 
 }
 
-module.exports = verifyAccessToken
+module.exports = verifyRefreshToken

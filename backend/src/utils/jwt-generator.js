@@ -15,7 +15,7 @@ const gwtGenerator = (payload) => {
         accessToken: jwt.sign(
             payload,
             JWT_ACCESS_SECRET,
-            { expiresIn: TIME_LIVE_7DAY }
+            { expiresIn: TIME_LIVE_5SEC }
         ),
         refreshToken: jwt.sign(
             payload, JWT_REFRESH_SECRET,
