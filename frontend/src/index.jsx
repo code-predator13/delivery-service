@@ -5,8 +5,10 @@ import {createBrowserRouter, RouterProvider} from 'react-router-dom'
 import WelcomePage from "./pages/welcomePage/welcomePage.js";
 import RegistrationPage from "./pages/registrationPage/registrationPage.jsx";
 import LoginPage from "./pages/loginPage/loginPage.jsx";
-
 import MainPage from "./pages/mainPage/mainPage.jsx";
+
+import './index.css';
+
 
 const router = createBrowserRouter([
     {

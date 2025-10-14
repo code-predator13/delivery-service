@@ -1,6 +1,11 @@
 import {useNavigate} from "react-router-dom";
 import {$api} from "../../api/api.js";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+
 export default function LoginPage() {
 
     const navigate = useNavigate()
@@ -24,29 +29,42 @@ export default function LoginPage() {
         }
     }
 
-    return (<>
-        <div>
-            <h1 style={{textAlign: "center"}}>Войти в личный кабинет</h1>
-            <form
-                onSubmit={loginHandler}
-                style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: 30,
-                }}
-            >
+    return (
+        <div className="flex items-center justify-center min-h-screen bg-background">
+            <Card className="w-full max-w-md mx-4">
+                <CardHeader>
+                    <CardTitle className="text-2xl text-center">Войти в личный кабинет</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <form onSubmit={loginHandler} className="space-y-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="login">Логин</Label>
+                            <Input
+                                type="text"
+                                id="login"
+                                name="login"
+                                placeholder="Введите логин"
+                                required
+                            />
+                        </div>
 
-                <label htmlFor="login">login</label>
-                <input type="text" id="login"/>
+                        <div className="space-y-2">
+                            <Label htmlFor="password">Пароль</Label>
+                            <Input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Введите пароль"
+                                required
+                            />
+                        </div>
 
-                <label htmlFor="password">password</label>
-                <input type="text" id="password"/>
-
-
-                <button type="submit">войти</button>
-            </form>
+                        <Button type="submit" className="w-full">
+                            Войти
+                        </Button>
+                    </form>
+                </CardContent>
+            </Card>
         </div>
-    </>)
+    )
 }

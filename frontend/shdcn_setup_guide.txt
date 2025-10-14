@@ -1,0 +1,184 @@
+======== SHADCN/UI SETUP GUIDE для rsbuild + JavaScript ========
+Официальная документация: https://ui.shadcn.com/
+
+=== 1. УСТАНОВКА ЗАВИСИМОСТЕЙ ===
+
+// Tailwind CSS v4 и утилиты (devDependencies)
+npm install tailwindcss@^4.0.6 @tailwindcss/postcss@^4.0.6 tailwindcss-animate@^1.0.7 clsx@^2.1.1 tailwind-merge@^3.0.1 class-variance-authority@^0.7.1 -D
+
+// Radix UI компоненты (dependencies)
+npm install @radix-ui/react-slot @radix-ui/react-label
+
+// Иконки - если используешь компоненты с иконками (Spinner, Dialog и т.д.)
+npm install lucide-react
+
+
+=== 2. СОЗДАТЬ ФАЙЛЫ КОНФИГУРАЦИИ ===
+
+// components.json (в корне проекта, не в src/)
+// jsconfig.json (в корне проекта, не в src/)
+// src/lib/utils.js (внутри src/)
+
+
+=== 3. ФАЙЛ: src/lib/utils.js ===
+
+import { clsx } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs) {
+  return twMerge(clsx(inputs))
+}
+
+
+=== 4. ФАЙЛ: src/index.css ===
+
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+:root {
+  --background: hsl(240 5% 96%);
+  --foreground: hsl(240 10% 3.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(240 10% 3.9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(240 10% 3.9%);
+  --primary: hsl(240 5.9% 10%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(240 4.8% 95.9%);
+  --secondary-foreground: hsl(240 5.9% 10%);
+  --muted: hsl(240 4.8% 95.9%);
+  --muted-foreground: hsl(240 3.8% 46.1%);
+  --accent: hsl(240 4.8% 95.9%);
+  --accent-foreground: hsl(240 5.9% 10%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(240 5.9% 90%);
+  --input: hsl(240 5.9% 90%);
+  --ring: hsl(240 10% 3.9%);
+  --radius: 0.6rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+=== 5. ИМПОРТ CSS В src/index.jsx ===
+
+import './index.css';
+
+
+=== 6. ФАЙЛ: rsbuild.config.mjs (в корне проекта) ===
+
+import { defineConfig } from '@rsbuild/core';
+import { pluginReact } from '@rsbuild/plugin-react';
+import tailwindcssPlugin from '@tailwindcss/postcss';
+
+export default defineConfig({
+  plugins: [pluginReact()],
+  resolve: {
+    alias: {
+      '@': './src',
+    },
+  },
+  tools: {
+    postcss: {
+      postcssOptions: (context) => {
+        return context.resourcePath.endsWith('.css')
+          ? { plugins: [tailwindcssPlugin] }
+          : {};
+      },
+    },
+  },
+});
+
+
+=== 7. ФАЙЛ: components.json (в корне проекта) ===
+
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "default",
+  "rsc": false,
+  "tsx": false,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui"
+  }
+}
+
+
+=== 8. ФАЙЛ: jsconfig.json (в корне проекта) ===
+
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "jsx": "react"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+
+
+=== 9. ИСПОЛЬЗОВАНИЕ SHADCN CLI ===
+
+// Установка компонентов через CLI:
+npx shadcn@latest add button
+npx shadcn@latest add input
+npx shadcn@latest add card
+npx shadcn@latest add dialog
+npx shadcn@latest add toast
+npx shadcn@latest add spinner
+
+// Компоненты автоматически установятся в src/components/ui/
+
+
+=== 10. ПРИМЕЧАНИЯ ===
+
+- components.json и jsconfig.json - ОБЯЗАТЕЛЬНЫ для работы shadcn CLI
+- Все файлы конфигурации (кроме src/) должны быть в корне проекта
+- Tailwind v4 использует новый синтаксис: @import "tailwindcss"
+- Цвета настраиваются через CSS переменные в :root
+- Для темной темы измени значения HSL в :root
