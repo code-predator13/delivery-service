@@ -10,6 +10,7 @@ import {Button} from "../../components/ui/button.jsx";
 import {Spinner} from "@/components/ui/spinner.jsx";
 
 import {Card, CardHeader, CardTitle, CardFooter, CardContent} from "../../components/ui/card.jsx";
+import ErrorAlert from "@/components/custom/errorAlert.jsx";
 
 
 export default function RegistrationPage() {
@@ -37,17 +38,26 @@ export default function RegistrationPage() {
                 navigate('/main')
             }, 1500)
         } catch (error) {
-            setError(error.response.data.message)
+            const errorMessage = error.response?.data?.message || 'Ошибка регистрации. Попробуйте снова.'
+            setError(errorMessage)
         }
-
     }
 
-
     return (
-        <>
+        <div className="flex flex-col items-center justify-center min-h-screen bg-background px-4 gap-4">
 
-            <div className='flex items-center justify-center min-h-screen bg-background'>
-                <Card className="w-full max-w-md mx-4">
+            {/* Alert НАД карточкой */}
+            {error && (
+                <div className="w-full max-w-md animate-in slide-in-from-top duration-300">
+                    <ErrorAlert
+                        title="Ошибка регистрации"
+                        message={error}
+                        onClose={() => setError(null)}
+                    />
+                </div>
+            )}
+
+            <Card className="w-full max-w-md">
                     <CardHeader>
                         <CardTitle className='text-2xl text-center'>
                             Зарегистрироваться
@@ -105,16 +115,7 @@ export default function RegistrationPage() {
                         </CardFooter>
                     )}
 
-                    {error && (
-                        <CardFooter className="flex justify-center">
-                            <div className="flex items-center gap-2 text-sm text-destructive ">
-                                <span>{error}</span>
-                            </div>
-                        </CardFooter>
-                    )}
-
                 </Card>
-            </div>
-        </>
+        </div>
     );
 }

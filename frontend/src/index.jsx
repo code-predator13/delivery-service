@@ -8,6 +8,7 @@ import LoginPage from "./pages/loginPage/loginPage.jsx";
 import MainPage from "./pages/mainPage/mainPage.jsx";
 
 import './index.css';
+import NotFoundPage from "@/pages/notFoundPage/notFoundPage.js";
 
 
 const router = createBrowserRouter([
@@ -29,7 +30,7 @@ const router = createBrowserRouter([
     },
     {
         path: "*",
-        element: <div>404</div>
+        element: <NotFoundPage />
     }
 ])
 

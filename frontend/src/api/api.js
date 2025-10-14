@@ -24,9 +24,9 @@ $api.interceptors.request.use((config) => {
 
 
 $api.interceptors.response.use((response) => {
-    if (response.data.accessToken) {
-        setAccessToken(response.data.accessToken)
-    }
+    // if (response.data.accessToken) {
+    //     setAccessToken(response.data.accessToken)
+    // }
     return response
 }, async (error) => {
 
@@ -38,7 +38,8 @@ $api.interceptors.response.use((response) => {
             {withCredentials: true}
         )
 
-        accessToken = response.data.accessToken;
+        setAccessToken(response.data.accessToken)
+        // accessToken = response.data.accessToken;
 
         prevRequest.sent = true;
         prevRequest.headers.authorization = "Bearer " + accessToken;
