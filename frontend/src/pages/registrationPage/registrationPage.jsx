@@ -14,7 +14,6 @@ import {Card, CardHeader, CardTitle, CardFooter, CardContent} from "../../compon
 
 export default function RegistrationPage() {
 
-
     const [spinner, runSpinner] = useState(false)
     const [error, setError] = useState(null)
 
@@ -100,7 +99,7 @@ export default function RegistrationPage() {
                     {spinner && (
                         <CardFooter className="flex justify-center">
                             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                <Spinner />
+                                <Spinner/>
                                 <span>Создаём профиль...</span>
                             </div>
                         </CardFooter>
