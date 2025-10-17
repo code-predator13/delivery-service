@@ -7,7 +7,7 @@ export const $api = axios.create({
 })
 
 let accessToken = '';
-let refreshPoint = 'http://localhost:3001/api/auth/refresh'
+let refreshPoint = 'http://localhost:3001/api/auth/refresh';
 
 export const setAccessToken = (newToken) => {
     accessToken = newToken
@@ -24,9 +24,9 @@ $api.interceptors.request.use((config) => {
 
 
 $api.interceptors.response.use((response) => {
-    // if (response.data.accessToken) {
-    //     setAccessToken(response.data.accessToken)
-    // }
+    if (response.data.accessToken) {
+        setAccessToken(response.data.accessToken)
+    }
     return response
 }, async (error) => {
 
